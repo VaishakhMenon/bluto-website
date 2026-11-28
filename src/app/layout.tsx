@@ -19,22 +19,23 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Bluto | The AI That Actually Knows You",
+  metadataBase: new URL("https://www.bluto.co"),
+  title: "Bluto | Your day, in one place",
   description:
-    "Bluto remembers your story, tracks your goals, and helps you think clearly. Chat, call, work out, eat better, and stay organized with one AI companion that gets smarter every day.",
+    "Tasks, reminders, money, workouts and notes on one Home. Type or say it once and Bluto puts it in the right place. Make your own tools, and share them with the people you live with.",
   openGraph: {
-    title: "Bluto | The AI That Actually Knows You",
+    title: "Bluto | Your day, in one place",
     description:
-      "One companion for your whole life. Bluto remembers your story, tracks your workouts, plans your meals, and helps you think clearly. Try it free.",
-    url: "https://bluto.co",
+      "Tasks, reminders, money, workouts and notes on one Home. Say it once and Bluto files it. Free to start, no subscription.",
+    url: "https://www.bluto.co",
     siteName: "Bluto",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bluto | The AI That Actually Knows You",
+    title: "Bluto | Your day, in one place",
     description:
-      "One companion for your whole life. Bluto remembers your story, tracks your workouts, plans your meals, and helps you think clearly. Try it free.",
+      "Tasks, reminders, money, workouts and notes on one Home. Say it once and Bluto files it. Free to start, no subscription.",
   },
 };
 

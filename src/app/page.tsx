@@ -1,21 +1,21 @@
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import Features from "@/components/Features";
-import ModuleShowcase from "@/components/ModuleShowcase";
-import Trust from "@/components/Trust";
-import Download from "@/components/Download";
 import Footer from "@/components/Footer";
+import { BuiltIn, GetBluto, Hero, MakeATool, NoAds, NotesAndVoice, PricingTeaser, SayItOnce, Sharing } from "@/components/site/home";
 
 export default function Home() {
   return (
     <>
       <Navbar />
-      <main>
+      <main className="bg-page">
         <Hero />
-        <Features />
-        <ModuleShowcase />
-        <Trust />
-        <Download />
+        <SayItOnce />
+        <MakeATool />
+        <BuiltIn />
+        <Sharing />
+        <NotesAndVoice />
+        <NoAds />
+        <PricingTeaser />
+        <GetBluto />
       </main>
       <Footer />
     </>

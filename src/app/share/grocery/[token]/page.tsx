@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { use } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -77,12 +78,12 @@ export default function GroceryInvitePage({ params }: PageProps) {
                   Invite not available
                 </h1>
                 <p className="text-base text-foreground/70 mb-8">{error}</p>
-                <a
+                <Link
                   href="/"
                   className="inline-block px-6 py-3 rounded-full bg-teal-900 text-white font-medium hover:bg-teal-800 transition"
                 >
                   Back to Bluto
-                </a>
+                </Link>
               </motion.div>
             ) : list ? (
               <motion.div

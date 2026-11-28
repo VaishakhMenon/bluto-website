@@ -1,113 +1,68 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { Icon } from "@/components/site/ui";
+
+const LINKS = [
+  { href: "/#built-in", label: "Features" },
+  { href: "/#make-a-tool", label: "Make a tool" },
+  { href: "/#sharing", label: "Sharing" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/support", label: "Support" },
+];
 
 export default function Navbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-background/90 backdrop-blur-xl border-b border-card-border/50"
-          : ""
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between py-4">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
-          <Image
-            src="/images/logo-icon.png"
-            alt="Bluto icon"
-            width={36}
-            height={36}
-            className="w-9 h-9"
-          />
-          <Image
-            src="/images/logo-text-name-2x.png"
-            alt="Bluto"
-            width={90}
-            height={28}
-            className="h-6 w-auto"
-          />
+    <header className={`fixed inset-x-0 top-0 z-50 transition-colors ${scrolled || open ? "bg-page/90 backdrop-blur-md" : "bg-transparent"}`}>
+      <nav className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between px-5 lg:h-20 lg:px-0">
+        <Link href="/" className="flex items-center gap-2.5" aria-label="Bluto home">
+          <Image src="/images/web/logo-mark.png" alt="" width={188} height={202} className="h-[26px] w-auto lg:h-[30px]" priority />
+          <span className="text-[21px] font-bold tracking-[-0.02em] text-ink lg:text-[24px]">Bluto</span>
         </Link>
-
-        {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-8">
-          <a
-            href="#features"
-            className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors"
-          >
-            Features
-          </a>
-          <Link
-            href="/pricing"
-            className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors"
-          >
-            Pricing
-          </Link>
-          <a
-            href="#download"
-            className="text-sm font-medium px-6 py-2.5 rounded-full bg-foreground text-background hover:bg-accent-hover transition-colors"
-          >
-            Get Started
-          </a>
+        <div className="hidden items-center gap-[34px] lg:flex">
+          {LINKS.map((l) => (
+            <Link key={l.href} href={l.href} className="text-[15px] font-medium text-ink2 transition hover:text-ink">
+              {l.label}
+            </Link>
+          ))}
         </div>
-
-        {/* Mobile hamburger */}
+        <Link href="/#get-bluto" className="hidden rounded-full bg-ink px-5 py-3 text-[14px] font-semibold text-white transition hover:bg-[#2a2a2e] lg:inline-flex">
+          Get the app
+        </Link>
         <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden p-2 text-foreground"
-          aria-label="Toggle menu"
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink lg:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
         >
-          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            {mobileOpen ? (
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
+          <Icon name={open ? "close" : "menu"} size={20} />
         </button>
-      </div>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden overflow-hidden bg-background border-b border-card-border"
-          >
-            <div className="px-6 py-4 flex flex-col gap-4">
-              <a href="#features" onClick={() => setMobileOpen(false)} className="text-sm font-medium text-foreground">
-                Features
-              </a>
-              <Link href="/pricing" onClick={() => setMobileOpen(false)} className="text-sm font-medium text-foreground">
-                Pricing
-              </Link>
-              <a
-                href="#download"
-                onClick={() => setMobileOpen(false)}
-                className="text-sm font-medium px-5 py-2.5 rounded-full bg-foreground text-background text-center"
-              >
-                Get Started
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+      </nav>
+      {open && (
+        <div className="border-t border-line px-5 pb-6 pt-2 lg:hidden">
+          {LINKS.map((l) => (
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="block py-3 text-[17px] font-medium text-ink">
+              {l.label}
+            </Link>
+          ))}
+          <Link href="/#get-bluto" onClick={() => setOpen(false)} className="mt-3 flex justify-center rounded-full bg-ink px-5 py-3.5 text-[15px] font-semibold text-white">
+            Get the app
+          </Link>
+        </div>
+      )}
+    </header>
   );
 }

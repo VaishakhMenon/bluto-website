@@ -19,7 +19,7 @@ html {
 }
 
 :root {
-  --background: #ffffff;
+  --background: #F1F1EE;
   --foreground: #111111;
   --muted: #6b6b6b;
   --accent: #111111;
@@ -33,7 +33,7 @@ html {
 /* Block dark mode completely */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #ffffff;
+    --background: #F1F1EE;
     --foreground: #111111;
     --muted: #6b6b6b;
     --accent: #111111;
@@ -43,6 +43,25 @@ html {
     --cream: #f5f5f5;
     --warm-white: #fafafa;
   }
+}
+
+/* Bento colours from the app (theme/bento.js), light only */
+:root {
+  --page: #F1F1EE;
+  --ink: #111113;
+  --ink2: #68686D;
+  --ink3: #8A8A8F;
+  --line: #E4E4E0;
+  --lime: #CFF24A;
+  --lime-ring: #A3CF14;
+  --lime-ink: #4F6A00;
+  --violet: #6C55E0;
+  --teal: #0A7065;
+  --sky: #2559C7;
+  --rose: #C42A52;
+  --amber: #D98E04;
+  --amber-text: #8A5C00;
+  --ember: #B8450F;
 }
 
 @theme inline {
@@ -55,6 +74,21 @@ html {
   --color-card-border: var(--card-border);
   --color-cream: var(--cream);
   --color-warm-white: var(--warm-white);
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-ink3: var(--ink3);
+  --color-line: var(--line);
+  --color-lime: var(--lime);
+  --color-lime-ring: var(--lime-ring);
+  --color-lime-ink: var(--lime-ink);
+  --color-violet: var(--violet);
+  --color-teal: var(--teal);
+  --color-sky: var(--sky);
+  --color-rose: var(--rose);
+  --color-amber: var(--amber);
+  --color-amber-text: var(--amber-text);
+  --color-ember: var(--ember);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-serif: 'Gelica';
@@ -76,9 +110,30 @@ body {
    Kept the .instrument-serif class name so callers don't need edits —
    only the underlying font family changed. Maghfirea deprecated. */
 .instrument-serif {
-  font-family: 'Gelica', Georgia, 'Times New Roman', serif;
-  font-style: italic;
+  /* Since the Nov 2026 refresh, headings everywhere are Geist bold, like
+     the app and the store screenshots. The class name stays for callers. */
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
+
+/* Headings in the refreshed site: Geist bold, tight */
+.display {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+/* Pastel panels, the same gradients as the App Store screenshots */
+.panel-day { background: linear-gradient(180deg, #FDEBD6, #F7D2AA); }
+.panel-say { background: linear-gradient(180deg, #DDEEFC, #BBDAF5); }
+.panel-tools { background: linear-gradient(180deg, #ECE6FF, #D2C7FF); }
+.panel-share { background: linear-gradient(180deg, #DCF3EC, #B9E4D7); }
+.panel-money { background: linear-gradient(180deg, #E2EAFF, #C3D3FF); }
+.panel-renew { background: linear-gradient(180deg, #FCE6EC, #F4CAD7); }
+.panel-workouts { background: linear-gradient(180deg, #F1FAD0, #D9F07F); }
+.panel-notes { background: linear-gradient(180deg, #262440, #0E0D16); }
 
 /* Feature tag pills — gradient border */
 .tag-pill {
