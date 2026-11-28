@@ -21,7 +21,7 @@ export default function PrivacyPolicy() {
 
       <article className="max-w-3xl mx-auto px-6 py-16">
         <h1 className="text-4xl font-bold mb-2">Privacy Policy</h1>
-        <p className="text-sm text-muted mb-12">Last updated: July 20, 2026</p>
+        <p className="text-sm text-muted mb-12">Last updated: November 28, 2026</p>
 
         <div className="prose-custom space-y-8">
           <p className="text-muted leading-relaxed">
@@ -35,6 +35,7 @@ export default function PrivacyPolicy() {
               <li><strong className="text-foreground">Account Information:</strong> Your name, email address, and profile details you provide during signup and onboarding.</li>
               <li><strong className="text-foreground">Conversations:</strong> Messages you send and receive within the app, which are used to provide personalized AI responses.</li>
               <li><strong className="text-foreground">Memory &amp; Preferences:</strong> Information the AI learns about you over time (interests, preferences, facts you share) to improve your experience.</li>
+              <li><strong className="text-foreground">Bank text messages (Android only, if you turn it on):</strong> When you turn on Bank SMS in Expenses and allow Bluto to read SMS, the app reads the texts on your phone, starting with the last 30 days, and picks out the ones that look like a payment from your bank. Only those are sent to our servers. One-time codes and ordinary messages from people never leave your phone. On our servers we read the amount, the shop or payer, the date, the bank, the reference and the last 4 digits of the card, and keep only those details, plus a one-way fingerprint of the message so the same payment isn&apos;t added twice. We never keep the message itself, and bank texts are not sent to any AI service. You can stop at any time with &ldquo;Turn off and delete SMS data&rdquo; in Bank SMS settings, which deletes the details kept from your texts; expenses already added stay in Expenses until you delete them.</li>
               <li><strong className="text-foreground">Usage Data:</strong> App interaction data such as features used, session duration, and crash reports to help us improve the app.</li>
             </ul>
           </section>
