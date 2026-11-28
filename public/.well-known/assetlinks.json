@@ -1,12 +1,15 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "co.bluto.app",
       "sha256_cert_fingerprints": [
         "2C:36:B0:7E:E0:61:71:E5:6B:99:6E:0E:37:54:3B:30:3A:18:AF:F2:69:4B:3D:AE:49:58:23:0A:A2:9F:85:D1",
-        "7A:FC:44:47:8E:C1:EA:22:17:B2:DD:F3:FC:84:74:BC:4D:63:27:81:73:B6:48:8D:84:B4:71:DB:3C:CB:F6:AD"
+        "7A:FC:44:47:8E:C1:EA:22:17:B2:DD:F3:FC:84:74:BC:4D:63:27:81:73:B6:48:8D:84:B4:71:DB:3C:CB:F6:AD",
+        "07:63:60:C3:93:31:CE:C9:7B:68:E2:29:48:F5:41:53:9B:28:EF:75:F2:37:C0:66:BC:4D:73:60:D0:4B:05:7B"
       ]
     }
   }
