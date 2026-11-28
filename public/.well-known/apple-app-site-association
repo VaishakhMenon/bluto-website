@@ -3,11 +3,11 @@
     "apps": [],
     "details": [
       {
-        "appIDs": ["TEAMID.co.bluto.app"],
+        "appIDs": ["AMVBG9MGQZ.co.bluto.app"],
         "components": [
           {
-            "/": "/share/grocery/*",
-            "comment": "Open Bluto when a shopping-list invite link is tapped"
+            "/": "/share/*",
+            "comment": "Open Bluto when an invite link to anything shared is tapped (shopping lists, tools, notes, workouts and the rest)"
           }
         ]
       }

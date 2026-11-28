@@ -1,6 +1,20 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // bluto.co sends people to www.bluto.co, except /.well-known/: Apple and
+  // Google fetch the app-link files from the exact domain in the link
+  // (https://bluto.co/share/...) and refuse them behind a redirect. This
+  // replaces Vercel's domain-level redirect, which can't leave a path out.
+  async redirects() {
+    return [
+      {
+        source: "/:path((?!\\.well-known/).*)",
+        has: [{ type: "host", value: "bluto.co" }],
+        destination: "https://www.bluto.co/:path",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {
